@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>OG</title>
+<canvas id="c" width="1200" height="630"></canvas>
+<button onclick="dl()">Download og-image.png</button>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,1200,630);
+g.addColorStop(0,'#FFD9C8');g.addColorStop(.5,'#FFB3C6');g.addColorStop(1,'#C9B6FF');
+x.fillStyle=g;x.fillRect(0,0,1200,630);
+x.fillStyle='rgba(255,255,255,.12)';x.fillRect(0,0,1200,630);
+// mini compass
+const cx=600,cy=300,R=150;
+x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+x.lineWidth=6;x.strokeStyle='#D4AF37';x.beginPath();x.arc(cx,cy,R-12,0,7);x.stroke();
+const needle=(a,l,w,col)=>{x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle=col;x.beginPath();x.moveTo(0,-l);x.lineTo(w,0);x.lineTo(0,l*.18);x.lineTo(-w,0);x.fill();x.restore();};
+needle(0,95,20,'#FF6B8A');needle(Math.PI,95,20,'#fff');needle(Math.PI/2,60,14,'#D4AF37');needle(-Math.PI/2,60,14,'rgba(255,255,255,.8)');
+x.fillStyle='#1c1c1e';x.font='800 76px -apple-system,sans-serif';x.textAlign='center';x.fillText('Compass',600,520);
+x.font='500 30px -apple-system,sans-serif';x.fillStyle='rgba(28,28,30,.7)';x.fillText('Your links. Your themes. Zero tracking.',600,562);
+function dl(){const a=document.createElement('a');a.download='og-image.png';a.href=c.toDataURL('image/png');a.click();}
+</script>

@@ -154,3 +154,22 @@ header h1 { font-size: 1.6rem; font-weight: 600; margin-bottom: 6px; }
 .cache-toggle { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 13px; }
 .cache-toggle input { width: auto; margin: 0; }
 .search-engine-row { display: flex; gap: 12px; margin: 12px 0; flex-wrap: wrap; font-size: 13px; }
+/* toast */
+#toastHost{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:rgba(0,0,0,.82);color:#fff;padding:12px 20px;border-radius:22px;font-size:14px;opacity:0;transform:translateY(8px);transition:.25s;backdrop-filter:blur(10px);max-width:80vw;text-align:center}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.ok{background:rgba(52,199,89,.92)}
+.toast.err{background:rgba(255,59,48,.92)}
+
+/* update banner */
+.update-banner{position:fixed;left:16px;right:16px;bottom:max(88px,env(safe-area-inset-bottom));background:#1c1c1e;color:#fff;padding:14px 16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;z-index:2500;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:slideUp .3s}
+.update-banner.hidden{display:none}
+.update-banner button{background:#007aff;border:0;color:#fff;padding:8px 16px;border-radius:10px;font-weight:600;cursor:pointer}
+@keyframes slideUp{from{transform:translateY(80px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* lang row */
+.lang-row{display:flex;gap:14px;margin:10px 0;font-size:13px}
+.lang-row label{display:flex;align-items:center;gap:4px;cursor:pointer}
+
+/* confirm modal p */
+#confirmModal .modal{max-width:360px}

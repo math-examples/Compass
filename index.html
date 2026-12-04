@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<title>Compass</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Compass</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#007aff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Compass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compass">
+  <meta property="og:description" content="Your links. Your themes. Zero tracking.">
+  <meta property="og:image" content="https://math-examples.github.io/Compass/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -80,6 +88,32 @@
             <button class="btn-cancel" onclick="closeModal('settingsModal')">Done</button>
         </div>
     </div>
+</div>
+<!-- Update banner -->
+<div id="updateBanner" class="update-banner hidden">
+  <span data-i18n="updateTitle">🆕 A new version is available</span>
+  <button id="updateBtn" data-i18n="updateBtn">Update</button>
+</div>
+
+<!-- Styled confirm (replaces window.confirm) -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmMsg" style="color:var(--text-secondary);font-size:14px;margin-bottom:16px"></p>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="confirmCancel" data-i18n="cancel">Cancel</button>
+      <button class="btn-danger" id="confirmOk" data-i18n="delete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast host -->
+<div id="toastHost"></div>
+
+<!-- Language switch (add inside Settings modal, after search-engine-row) -->
+<div class="lang-row">
+  <label><input type="radio" name="lang" value="en" checked> English</label>
+  <label><input type="radio" name="lang" value="zh"> 中文</label>
 </div>
 
 <script src="script.js"></script>

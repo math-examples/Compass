@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Compass — Generate Icons</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f2f2f7;margin:0;padding:40px;text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:900px;margin:0 auto}
+  .card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  canvas{width:100%;height:auto;border-radius:18px;margin-bottom:12px}
+  button{background:#007aff;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:600;cursor:pointer;width:100%}
+</style>
+</head>
+<body>
+<h1>🧭 Compass Icon Generator</h1>
+<p>Apple-friendly: soft rose-gold gradient, frosted glass ring, sharp needle.</p>
+<div class="grid">
+  <div class="card"><canvas id="c512"></canvas><button onclick="dl('c512','icon-512.png')">Download 512</button></div>
+  <div class="card"><canvas id="c192"></canvas><button onclick="dl('c192','icon-192.png')">Download 192</button></div>
+  <div class="card"><canvas id="c180"></canvas><button onclick="dl('c180','apple-touch-icon.png')">Download 180 (iOS)</button></div>
+  <div class="card"><canvas id="cmask"></canvas><button onclick="dl('cmask','icon-512-maskable.png')">Download 512 maskable</button></div>
+</div>
+<script>
+function draw(size, maskable){
+  const c=document.createElement('canvas'); c.width=c.height=size;
+  const x=c.getContext('2d'); const s=size/512;
+  // soft warm gradient background (no transparency for iOS look)
+  const g=x.createLinearGradient(0,0,size,size);
+  g.addColorStop(0,'#FFD9C8'); g.addColorStop(.45,'#FFB3C6'); g.addColorStop(1,'#C9B6FF');
+  x.fillStyle=g; x.fillRect(0,0,size,size);
+  // inner radial glow
+  const r=x.createRadialGradient(256*s,210*s,20*s,256*s,256*s,320*s);
+  r.addColorStop(0,'rgba(255,255,255,.55)'); r.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=r; x.fillRect(0,0,size,size);
+  const cx=256*s, cy=256*s, R=(maskable?168:196)*s;
+  // frosted glass disc
+  x.save();
+  x.shadowColor='rgba(120,60,90,.25)'; x.shadowBlur=30*s; x.shadowOffsetY=8*s;
+  x.fillStyle='rgba(255,255,255,.22)';
+  x.beginPath(); x.arc(cx,cy,R,0,Math.PI*2); x.fill();
+  x.restore();
+  // hairline highlight
+  x.lineWidth=2*s; x.strokeStyle='rgba(255,255,255,.65)';
+  x.beginPath(); x.arc(cx,cy,R-1*s,Math.PI*1.05,Math.PI*1.95); x.stroke();
+  // gold ring
+  x.lineWidth=6*s;
+  const rg=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
+  rg.addColorStop(0,'#FFE9A8'); rg.addColorStop(.5,'#D4AF37'); rg.addColorStop(1,'#B8860B');
+  x.strokeStyle=rg; x.beginPath(); x.arc(cx,cy,R-10*s,0,Math.PI*2); x.stroke();
+  // compass rose (sharp, minimal)
+  const needle=(ang,len,w,col)=>{
+    x.save(); x.translate(cx,cy); x.rotate(ang);
+    x.fillStyle=col; x.beginPath();
+    x.moveTo(0,-len); x.lineTo(w,0); x.lineTo(0,len*.18); x.lineTo(-w,0); x.closePath(); x.fill();
+    x.restore();
+  };
+  needle(0, R*0.62, 16*s, '#FF6B8A');           // N rose
+  needle(Math.PI, R*0.62, 16*s, 'rgba(255,255,255,.92)'); // S white
+  needle(Math.PI/2, R*0.40, 11*s, 'rgba(212,175,55,.9)');
+  needle(-Math.PI/2, R*0.40, 11*s, 'rgba(255,255,255,.75)');
+  // center hub
+  x.fillStyle='#FFF7E6'; x.beginPath(); x.arc(cx,cy,14*s,0,Math.PI*2); x.fill();
+  x.strokeStyle='#D4AF37'; x.lineWidth=3*s; x.stroke();
+  return c;
+}
+const map={c512:[512,false],c192:[192,false],c180:[180,false],cmask:[512,true]};
+for(const id in map){const [sz,mk]=map[id]; document.getElementById(id).width=sz; document.getElementById(id).height=sz; document.getElementById(id).getContext('2d').drawImage(draw(sz,mk),0,0);}
+function dl(id,name){const a=document.createElement('a');a.download=name;a.href=document.getElementById(id).toDataURL('image/png');a.click();}
+</script>
+</body>
+</html>
