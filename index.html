@@ -1,101 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Compass</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#007aff">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Compass">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Compass">
-  <meta property="og:description" content="Your links. Your themes. Zero tracking.">
-  <meta property="og:image" content="https://math-examples.github.io/Compass/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title id="pageTitle">Compass</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#007aff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compass">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:title" content="Compass">
+<meta property="og:description" content="Your links. Your themes. Zero tracking.">
+<meta property="og:image" content="https://math-examples.github.io/Compass/og-image.png">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- Noise Texture Overlay -->
+<!-- Noise Overlay -->
 <div class="noise-overlay"></div>
 
+<!-- Header -->
 <header>
-    <h1>Compass</h1>
-    <div class="privacy-note" id="privacyNote">🔒 Zero storage. Zero cache. Zero tracking.<br>Data lives only in this session — export to save.</div>
-    <div class="toolbar">
-        <button onclick="openModal('settingsModal')">Settings</button>
-        <button onclick="exportAll()">Export</button>
-        <button onclick="document.getElementById('importFile').click()">Import</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
-    </div>
+  <h1 id="appTitle">🧭 <span data-i18n="appName">Compass</span></h1>
+  <div class="privacy-note" id="privacyNote"></div>
+  <div class="toolbar">
+    <button onclick="openModal('settingsModal')" data-i18n="navSettings">Settings</button>
+    <button onclick="exportAll()" data-i18n="navExport">Export</button>
+    <label class="import-btn">
+      <span data-i18n="navImport">Import</span>
+      <input type="file" accept=".json" onchange="importAll(event)" style="display:none">
+    </label>
+  </div>
 </header>
 
+<!-- Links Container -->
 <div class="container" id="app"></div>
 
-<!-- Bottom Search -->
+<!-- Bottom Search Dock -->
 <div class="search-dock">
-    <div class="search-dock-inner">
-        <form class="search-container" onsubmit="doSearch(event)">
-            <input type="text" id="searchInput" placeholder="Search or enter URL..." autocomplete="off">
-            <button type="submit">&#8594;</button>
-        </form>
-    </div>
+  <div class="search-dock-inner">
+    <form class="search-container" onsubmit="doSearch(event)">
+      <input type="text" id="searchInput" placeholder="Search or enter URL..." autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="submit">→</button>
+    </form>
+  </div>
 </div>
 
 <!-- Add Link Modal -->
 <div class="modal-overlay" id="addModal">
-    <div class="modal">
-        <h3>Add Link</h3>
-        <input type="url" id="linkUrl" placeholder="https://example.com">
-        <input type="text" id="linkTitle" placeholder="Name (optional)">
-        <input type="text" id="linkGroup" placeholder="Group (e.g. Work)">
-        <div class="modal-actions">
-            <button class="btn-cancel" onclick="closeModal('addModal')">Cancel</button>
-            <button class="btn-add" onclick="addLink()">Add</button>
-        </div>
+  <div class="modal">
+    <h3 data-i18n="addLink">Add Link</h3>
+    <input type="url" id="linkUrl" placeholder="https://example.com">
+    <input type="text" id="linkTitle" placeholder="Name (optional)">
+    <input type="text" id="linkGroup" placeholder="Group (e.g. Work)">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('addModal')" data-i18n="cancel">Cancel</button>
+      <button class="btn-primary" onclick="addLink()" data-i18n="add">Add</button>
     </div>
+  </div>
 </div>
 
 <!-- Settings Modal -->
 <div class="modal-overlay" id="settingsModal">
-    <div class="modal">
-        <h3>Settings</h3>
-        <div class="theme-grid" id="themeGrid">
-            <div class="theme-swatch active" data-theme="silver"><span>Silver</span></div>
-            <div class="theme-swatch" data-theme="indigo"><span>Indigo</span></div>
-            <div class="theme-swatch" data-theme="sky"><span>Sky</span></div>
-            <div class="theme-swatch" data-theme="mono"><span>Mono</span></div>
-            <div class="theme-swatch" data-theme="sunset"><span>Sunset</span></div>
-            <div class="theme-swatch" data-theme="forest"><span>Forest</span></div>
-            <div class="theme-swatch" data-theme="pro"><span>Pro</span></div>
-        </div>
-        <input type="text" id="bgImageUrl" placeholder="Or paste custom image URL...">
-        <div class="search-engine-row">
-            <label><input type="radio" name="sm" value="auto"> Auto</label>
-            <label><input type="radio" name="sm" value="google"> Google</label>
-            <label><input type="radio" name="sm" value="bing"> Bing</label>
-            <label><input type="radio" name="sm" value="baidu"> Baidu</label>
-        </div>
-        <div class="cache-toggle">
-            <input type="checkbox" id="cacheToggle" onchange="toggleCache()">
-            <label for="cacheToggle">Enable local cache (save data in browser)</label>
-        </div>
-        <div class="modal-actions">
-            <button class="btn-danger" onclick="clearCache()" style="margin-right:auto">Clear Cache</button>
-            <button class="btn-cancel" onclick="closeModal('settingsModal')">Done</button>
-        </div>
+  <div class="modal settings-modal">
+    <h3 data-i18n="settings">Settings</h3>
+
+    <div class="settings-row">
+      <span class="settings-label">🌐 Language</span>
+      <div class="lang-row">
+        <label><input type="radio" name="lang" value="en"> English</label>
+        <label><input type="radio" name="lang" value="zh"> 中文</label>
+      </div>
     </div>
-</div>
-<!-- Update banner -->
-<div id="updateBanner" class="update-banner hidden">
-  <span data-i18n="updateTitle">🆕 A new version is available</span>
-  <button id="updateBtn" data-i18n="updateBtn">Update</button>
+
+    <div class="settings-row">
+      <span class="settings-label" data-i18n="theme">Theme</span>
+      <div class="theme-grid">
+        <div class="theme-swatch silver" data-theme="silver"></div>
+        <div class="theme-swatch indigo" data-theme="indigo"></div>
+        <div class="theme-swatch sky" data-theme="sky"></div>
+        <div class="theme-swatch mono" data-theme="mono"></div>
+        <div class="theme-swatch sunset" data-theme="sunset"></div>
+        <div class="theme-swatch forest" data-theme="forest"></div>
+        <div class="theme-swatch pro" data-theme="pro"></div>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <input type="text" id="bgImageUrl" placeholder="Or paste custom image URL...">
+      <button class="btn-small" onclick="setCustomBg()">Set</button>
+    </div>
+
+    <div class="settings-row">
+      <span class="settings-label" data-i18n="engine">Search engine</span>
+      <div class="search-mode-row">
+        <label><input type="radio" name="sm" value="auto"> <span data-i18n="auto">Auto</span></label>
+        <label><input type="radio" name="sm" value="google"> Google</label>
+        <label><input type="radio" name="sm" value="bing"> Bing</label>
+        <label><input type="radio" name="sm" value="baidu"> Baidu</label>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <label class="toggle-row">
+        <input type="checkbox" id="cacheToggle">
+        <span data-i18n="cacheLabel">Enable local cache</span>
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-danger-outline" onclick="clearCache()" data-i18n="clearCache">Clear Cache</button>
+      <button class="btn-primary" onclick="closeModal('settingsModal')" data-i18n="done">Done</button>
+    </div>
+  </div>
 </div>
 
-<!-- Styled confirm (replaces window.confirm) -->
+<!-- Rename Modal -->
+<div class="modal-overlay" id="renameModal">
+  <div class="modal">
+    <h3 id="renameTitle">Rename</h3>
+    <input type="text" id="renameInput" placeholder="New name...">
+    <div class="modal-actions">
+      <button class="btn-cancel" id="renameCancel" data-i18n="cancel">Cancel</button>
+      <button class="btn-primary" id="renameOk" data-i18n="add">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
 <div class="modal-overlay" id="confirmModal">
   <div class="modal">
     <h3 id="confirmTitle">Are you sure?</h3>
@@ -107,13 +140,13 @@
   </div>
 </div>
 
-<!-- Toast host -->
+<!-- Toast Host -->
 <div id="toastHost"></div>
 
-<!-- Language switch (add inside Settings modal, after search-engine-row) -->
-<div class="lang-row">
-  <label><input type="radio" name="lang" value="en" checked> English</label>
-  <label><input type="radio" name="lang" value="zh"> 中文</label>
+<!-- Update Banner -->
+<div id="updateBanner" class="update-banner hidden">
+  <span id="updateText" data-i18n="updateTitle">🆕 A new version is available</span>
+  <button id="updateBtn" data-i18n="updateBtn">Update</button>
 </div>
 
 <script src="script.js"></script>
