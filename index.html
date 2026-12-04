@@ -13,29 +13,36 @@
 <meta property="og:title" content="Compass">
 <meta property="og:description" content="Your links. Your themes. Zero tracking.">
 <meta property="og:image" content="https://math-examples.github.io/Compass/og-image.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <!-- Noise Overlay -->
 <div class="noise-overlay"></div>
 <!-- Header -->
 <header>
-<h1 id="appTitle">🧭 <span data-i18n="appName">Compass</span></h1>
+<h1 id="appTitle">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;">
+<circle cx="12" cy="12" r="10"/>
+<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"/>
+</svg>
+<span data-i18n="appName">Compass</span>
+</h1>
 <div class="privacy-note" id="privacyNote"></div>
 <div class="toolbar">
-<button onclick="openModal('settingsModal'); hideSettingsBadge();" data-i18n="navSettings" id="settingsBtnWrap">
-  Settings
-  <span id="settingsBadge" class="settings-badge hidden">●</span>
-</button>
+<button onclick="openModal('settingsModal')" data-i18n="navSettings">Settings</button>
 <button onclick="exportAll()" data-i18n="navExport">Export</button>
 <label class="import-btn">
 <span data-i18n="navImport">Import</span>
-<input type="file" accept=".json" onchange="importAll(event)" style="display:none">
+<input type="file" accept=".json,.html" onchange="importAll(event)" style="display:none">
 </label>
 </div>
 </header>
 <!-- Links Container -->
 <div class="container" id="app"></div>
+<!-- Pull-to-refresh indicator -->
+<div id="pullIndicator" class="pull-indicator">
+<span id="pullIndicatorText">↓ Pull to check bookmarks</span>
+</div>
 <!-- Bottom Search Dock -->
 <div class="search-dock">
 <div class="search-dock-inner">
@@ -61,7 +68,11 @@
 <!-- Settings Modal -->
 <div class="modal-overlay" id="settingsModal">
 <div class="modal settings-modal">
+<div class="settings-header">
 <h3 data-i18n="settings">Settings</h3>
+</div>
+<div class="settings-body">
+<!-- Language -->
 <div class="settings-row">
 <span class="settings-label">🌐 Language</span>
 <div class="lang-row">
@@ -69,6 +80,7 @@
 <label><input type="radio" name="lang" value="zh"> 中文</label>
 </div>
 </div>
+<!-- Theme -->
 <div class="settings-row">
 <span class="settings-label" data-i18n="theme">Theme</span>
 <div class="theme-grid">
@@ -81,10 +93,19 @@
 <div class="theme-swatch pro" data-theme="pro"></div>
 </div>
 </div>
+<!-- Custom Background -->
 <div class="settings-row">
-<input type="text" id="bgImageUrl" placeholder="Or paste custom image URL...">
+<input type="text" id="bgImageUrl" data-i18n-placeholder="customBg">
 <button class="btn-small" onclick="setCustomBg()">Set</button>
 </div>
+<!-- Import from URL -->
+<div class="settings-row">
+<span class="settings-label" data-i18n="importUrlLabel">📥 Import from URL</span>
+<input type="text" id="importUrl" placeholder="https://cdn.jsdelivr.net/gh/.../bookmarks.json">
+<button class="btn-small" onclick="importFromUrl()">Import</button>
+<div class="settings-hint" data-i18n="importUrlHint">Tip: Use jsDelivr/GitHub URL, or ensure your server has CORS enabled.</div>
+</div>
+<!-- Search Engine -->
 <div class="settings-row">
 <span class="settings-label" data-i18n="engine">Search engine</span>
 <div class="search-mode-row">
@@ -94,16 +115,25 @@
 <label><input type="radio" name="sm" value="baidu"> Baidu</label>
 </div>
 </div>
+<!-- Cache Toggle -->
 <div class="settings-row">
 <label class="toggle-row">
 <input type="checkbox" id="cacheToggle">
 <span data-i18n="cacheLabel">Enable local cache</span>
 </label>
 </div>
-<div class="modal-actions">
-<button class="btn-danger-outline" onclick="clearCache()" data-i18n="clearCache">Clear Cache</button>
-<button class="btn-small" onclick="checkRemoteUpdate()" style="margin-right:auto;">🔄 Check Updates</button>
-<button class="btn-primary" onclick="closeModal('settingsModal')" data-i18n="done">Done</button>
+<!-- Footer actions: version status + clear cache only -->
+<div class="settings-footer-actions">
+<div class="version-status" id="versionStatus">
+<span data-i18n="versionCheck">App updates automatically. New versions install on next launch.</span>
+</div>
+<button class="text-btn destructive-btn" onclick="clearCache()">
+<span data-i18n="clearCache">Clear Cache</span>
+</button>
+</div>
+</div>
+<div class="settings-done-wrapper">
+<button class="primary-btn settings-done-btn" onclick="closeModal('settingsModal')" data-i18n="done">Done</button>
 </div>
 </div>
 </div>
@@ -131,7 +161,7 @@
 </div>
 <!-- Sync Preview Modal -->
 <div class="modal-overlay" id="syncPreviewModal">
-<div class="modal" style="max-width: 480px;">
+<div class="modal sync-preview-modal">
 <h3>📡 Sync Preview</h3>
 <div id="syncPreviewContent"></div>
 <div class="modal-actions">
@@ -147,6 +177,8 @@
 <span id="updateText" data-i18n="updateTitle">🆕 A new version is available</span>
 <button id="updateBtn" data-i18n="updateBtn">Update</button>
 </div>
-<script src="script.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>
