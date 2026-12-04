@@ -34,7 +34,11 @@
 --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.1) inset;
 }
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ===== CSS-first PTR fix ===== */
+html {
+overscroll-behavior-y: contain;
+-webkit-text-size-adjust: 100%;
+}
 body {
 background: var(--bg);
 color: var(--text);
@@ -45,6 +49,12 @@ padding: 32px 16px 160px;
 min-height: 100vh;
 transition: background 0.8s ease;
 animation: pageFadeIn 0.4s ease-out;
+overscroll-behavior-y: contain;
+}
+/* inner scrollers opt out of chaining */
+.settings-modal .settings-body,
+.sync-preview-modal #syncPreviewContent {
+overscroll-behavior: contain;
 }
 @keyframes pageFadeIn {
 from { opacity: 0; transform: translateY(8px); }
@@ -62,12 +72,17 @@ background-attachment: fixed !important;
 }
 /* ===== Pull Indicator ===== */
 .pull-indicator {
-position: fixed; top: -40px; left: 0; right: 0;
+position: fixed; top: -50px; left: 0; right: 0;
 text-align: center; font-size: 13px; color: var(--text-secondary);
-padding: 10px; z-index: 150; transition: top 0.25s var(--ease);
+padding: 12px; z-index: 150; transition: top 0.3s var(--ease);
 pointer-events: none;
 }
-.pull-indicator.show { top: env(safe-area-inset-top, 0); }
+.pull-indicator.show { top: calc(8px + env(safe-area-inset-top, 0)); }
+.pull-indicator.checking { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.6; }
+}
 /* ===== Header ===== */
 header { text-align: center; margin-bottom: var(--sp-xl); }
 header h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: var(--sp-sm); }

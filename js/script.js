@@ -325,9 +325,14 @@ r.readAsText(f); e.target.value = '';
 async function importFromUrl() {
 const url = document.getElementById('importUrl')?.value.trim();
 if (!url) return;
-toast('Fetching...');
+const BASE_URL = 'https://math-examples.github.io/CompassData/';
+let finalUrl = url;
+if (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('//')) {
+  finalUrl = BASE_URL + url.replace(/^\//, '') + '.json';
+}
+toast(L('fetching'));
 try {
-const res = await fetch(url, { cache: 'no-cache' });
+const res = await fetch(finalUrl, { cache: 'no-cache' });
 if (!res.ok) throw new Error(`HTTP ${res.status}`);
 const data = await res.json();
 let importedLinks = [];
@@ -352,7 +357,15 @@ else toast(L('invalid'), 'err');
 
 /* ===== Bookmark Update (pull-to-refresh only) ===== */
 async function checkBookmarkUpdate() {
-toast('Checking for bookmark updates…');
+const indicator = document.getElementById('pullIndicator');
+const indicatorText = document.getElementById('pullIndicatorText');
+
+if (indicator) {
+indicator.classList.add('show', 'checking');
+indicatorText.textContent = '⟳ Checking…';
+}
+haptic('light');
+
 let remoteData = null;
 try {
 let res = await fetch('https://math-examples.github.io/Compass/compass.json', { cache: 'no-cache' });
@@ -360,14 +373,33 @@ if (res.ok) remoteData = await res.json();
 } catch {
 try { let res = await fetch('./compass.json', { cache: 'no-cache' }); if (res.ok) remoteData = await res.json(); } catch {}
 }
-if (!remoteData) { toast('No bookmark updates found'); return; }
+
+if (indicator) { indicator.classList.remove('checking'); }
+
+if (!remoteData) {
+if (indicator) indicator.classList.remove('show');
+toast(L('noUpdates'), 'err');
+return;
+}
+
 let remoteLinks = [];
 if (Array.isArray(remoteData)) remoteLinks = remoteData;
 else if (remoteData && Array.isArray(remoteData.links)) remoteLinks = remoteData.links;
+
 const existingUrls = new Set(links.map(l => l.url));
 const toAdd = remoteLinks.filter(l => l && l.url && !existingUrls.has(l.url));
-if (toAdd.length > 0) { pendingSyncData = { toAdd }; showSyncPreview(toAdd); }
-else { toast('✅ Bookmarks up to date'); }
+
+if (toAdd.length > 0) {
+if (indicator) indicator.classList.remove('show');
+pendingSyncData = { toAdd };
+showSyncPreview(toAdd);
+} else {
+if (indicator) {
+indicatorText.textContent = '✓ Up to date';
+setTimeout(() => indicator.classList.remove('show'), 800);
+}
+haptic('light');
+}
 }
 
 /* ===== PWA Update Check (on boot only) ===== */
@@ -398,53 +430,69 @@ const existingUrls = new Set(links.map(l => l.url));
 let added = 0;
 toAdd.forEach(l => { if (!existingUrls.has(l.url)) { links.push(l); existingUrls.add(l.url); added++; } });
 closeModal('syncPreviewModal'); pendingSyncData = null;
-if (added > 0) { render(); saveToCache(); toast(`Synced: +${added}`, 'ok'); }
-else toast('Already up to date');
+if (added > 0) { render(); saveToCache(); toast(L('synced', { n: added }), 'ok'); }
+else toast(L('alreadyUpToDate'));
 }
 
-/* ===== Pull-to-Refresh Gesture ===== */
+/* ===== Pull-to-Refresh Gesture — CSS-first + scoped JS ===== */
 let pullStartY = 0, pullDistance = 0, isPulling = false;
 const PULL_THRESHOLD = 70;
 const pullIndicator = document.getElementById('pullIndicator');
 const pullIndicatorText = document.getElementById('pullIndicatorText');
 
 function isAnyModalOpen() {
-  return document.querySelectorAll('.modal-overlay').length > 0 &&
-         Array.from(document.querySelectorAll('.modal-overlay')).some(m => m.style.display === 'flex');
+return document.querySelectorAll('.modal-overlay').length > 0 &&
+Array.from(document.querySelectorAll('.modal-overlay')).some(m => m.style.display === 'flex');
 }
 
-document.addEventListener('touchstart', e => {
-  // 如果有弹窗打开，或者不在页面顶部，不触发下拉
-  if (isAnyModalOpen()) return;
-  if (window.scrollY <= 0 && !isPulling) {
-    pullStartY = e.touches[0].clientY;
-    isPulling = true;
-    pullDistance = 0;
-  }
-}, { passive: true });
+function handleTouchStart(e) {
+if (isAnyModalOpen()) return;
+if (window.scrollY <= 0 && !isPulling) {
+pullStartY = e.touches[0].clientY;
+isPulling = true;
+pullDistance = 0;
+}
+}
 
-document.addEventListener('touchmove', e => {
-  if (!isPulling) return;
-  if (isAnyModalOpen() || window.scrollY > 0) { isPulling = false; return; }
-  pullDistance = e.touches[0].clientY - pullStartY;
-  if (pullDistance > 10 && pullIndicator) {
-    pullIndicator.classList.add('show');
-    if (pullIndicatorText) pullIndicatorText.textContent = pullDistance > PULL_THRESHOLD ? '↑ Release to check bookmarks' : '↓ Pull to check bookmarks';
-  }
-}, { passive: true });
+function handleTouchMove(e) {
+if (!isPulling) return;
+if (isAnyModalOpen() || window.scrollY > 0) { isPulling = false; return; }
 
-document.addEventListener('touchend', () => {
-  if (!isPulling) return;
-  isPulling = false;
-  if (pullIndicator) pullIndicator.classList.remove('show');
-  // 如果弹窗在过程中被打开了，取消本次下拉
-  if (isAnyModalOpen()) { pullDistance = 0; return; }
-  if (pullDistance > PULL_THRESHOLD) {
-    haptic('medium');
-    checkBookmarkUpdate();
-  }
-  pullDistance = 0;
-});
+pullDistance = e.touches[0].clientY - pullStartY;
+
+// Only intercept downward pull at top of page — this stops iOS rubber-band
+if (pullDistance > 0 && window.scrollY <= 0) {
+e.preventDefault();
+if (pullIndicator) {
+pullIndicator.classList.add('show');
+if (pullIndicatorText) pullIndicatorText.textContent = pullDistance > PULL_THRESHOLD ? L('pullRelease') : L('pullDown');
+}
+} else if (pullDistance <= 0) {
+// User scrolled up — let native handle it
+if (pullIndicator) pullIndicator.classList.remove('show');
+}
+}
+
+function handleTouchEnd() {
+if (!isPulling) return;
+isPulling = false;
+if (isAnyModalOpen()) { pullDistance = 0; return; }
+
+if (pullDistance > PULL_THRESHOLD) {
+haptic('medium');
+checkBookmarkUpdate();
+}
+
+if (pullIndicator) pullIndicator.classList.remove('show');
+pullDistance = 0;
+}
+
+// touchstart: passive (no preventDefault needed)
+document.addEventListener('touchstart', handleTouchStart, { passive: true });
+// touchmove: NOT passive — only preventDefault for downward pull at top
+document.addEventListener('touchmove', handleTouchMove, { passive: false });
+// touchend: passive
+document.addEventListener('touchend', handleTouchEnd, { passive: true });
 
 /* ===== Modal ===== */
 function openModal(id) { const m = document.getElementById(id); if (m) m.style.display = 'flex'; }

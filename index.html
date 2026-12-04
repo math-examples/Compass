@@ -41,7 +41,7 @@
 <div class="container" id="app"></div>
 <!-- Pull-to-refresh indicator -->
 <div id="pullIndicator" class="pull-indicator">
-<span id="pullIndicatorText">↓ Pull to check bookmarks</span>
+<span id="pullIndicatorText" data-i18n="pullDown">↓ Pull to check bookmarks</span>
 </div>
 <!-- Bottom Search Dock -->
 <div class="search-dock">
@@ -74,7 +74,7 @@
 <div class="settings-body">
 <!-- Language -->
 <div class="settings-row">
-<span class="settings-label">🌐 Language</span>
+<span class="settings-label" data-i18n="languageLabel">🌐 Language</span>
 <div class="lang-row">
 <label><input type="radio" name="lang" value="en"> English</label>
 <label><input type="radio" name="lang" value="zh"> 中文</label>
@@ -96,13 +96,13 @@
 <!-- Custom Background -->
 <div class="settings-row">
 <input type="text" id="bgImageUrl" data-i18n-placeholder="customBg">
-<button class="btn-small" onclick="setCustomBg()">Set</button>
+<button class="btn-small" onclick="setCustomBg()" data-i18n="setBtn">Set</button>
 </div>
 <!-- Import from URL -->
 <div class="settings-row">
 <span class="settings-label" data-i18n="importUrlLabel">📥 Import from URL</span>
 <input type="text" id="importUrl" placeholder="https://cdn.jsdelivr.net/gh/.../bookmarks.json">
-<button class="btn-small" onclick="importFromUrl()">Import</button>
+<button class="btn-small" onclick="importFromUrl()" data-i18n="importBtn">Import</button>
 <div class="settings-hint" data-i18n="importUrlHint">Tip: Use jsDelivr/GitHub URL, or ensure your server has CORS enabled.</div>
 </div>
 <!-- Search Engine -->
@@ -110,9 +110,9 @@
 <span class="settings-label" data-i18n="engine">Search engine</span>
 <div class="search-mode-row">
 <label><input type="radio" name="sm" value="auto"> <span data-i18n="auto">Auto</span></label>
-<label><input type="radio" name="sm" value="google"> Google</label>
-<label><input type="radio" name="sm" value="bing"> Bing</label>
-<label><input type="radio" name="sm" value="baidu"> Baidu</label>
+<label><input type="radio" name="sm" value="google"> <span data-i18n="engineGoogle">Google</span></label>
+<label><input type="radio" name="sm" value="bing"> <span data-i18n="engineBing">Bing</span></label>
+<label><input type="radio" name="sm" value="baidu"> <span data-i18n="engineBaidu">Baidu</span></label>
 </div>
 </div>
 <!-- Cache Toggle -->
@@ -162,11 +162,11 @@
 <!-- Sync Preview Modal -->
 <div class="modal-overlay" id="syncPreviewModal">
 <div class="modal sync-preview-modal">
-<h3>📡 Sync Preview</h3>
+<h3 data-i18n="syncPreviewTitle">📡 Sync Preview</h3>
 <div id="syncPreviewContent"></div>
 <div class="modal-actions">
-<button class="btn-cancel" onclick="closeModal('syncPreviewModal')">Cancel</button>
-<button class="btn-primary" id="syncApplyBtn" onclick="applySyncPreview()">Apply</button>
+<button class="btn-cancel" onclick="closeModal('syncPreviewModal')" data-i18n="cancel">Cancel</button>
+<button class="btn-primary" id="syncApplyBtn" onclick="applySyncPreview()" data-i18n="applyBtn">Apply</button>
 </div>
 </div>
 </div>
