@@ -1,0 +1,53 @@
+{
+  "links": [
+    {
+      "url": "https://math-examples.github.io/html/dictionary.html",
+      "title": "指读宝",
+      "group": "工具"
+    },
+    {
+      "url": "https://math-examples.github.io/text-replacer",
+      "title": "文本替换",
+      "group": "工具"
+    },
+    {
+      "url": "https://youtube.com",
+      "title": "YouTube",
+      "group": "娱乐"
+    },
+    {
+      "url": "https://math-examples.github.io/Binder",
+      "title": "网页合并",
+      "group": "开发"
+    },
+    {
+      "url": "https://math-examples.github.io/TextMerger",
+      "title": "文本合并",
+      "group": "工具"
+    },
+    {
+      "url": "https://math-examples.github.io/Snipe/",
+      "title": "github查号",
+      "group": "其它"
+    },
+    {
+      "url": "https://math-examples.github.io/FileHash/",
+      "title": "文件哈希",
+      "group": "开发"
+    },
+    {
+      "url": "https://math-examples.github.io/sri-guard/",
+      "title": "SRI 校验",
+      "group": "开发"
+    },
+    {
+      "url": "https://math-examples.github.io/Stitch/",
+      "title": "图片拼接",
+      "group": "图片"
+    }
+  ],
+  "theme": "forest",
+  "bgImage": "",
+  "searchMode": "auto",
+  "version": 1
+}
