@@ -16,139 +16,137 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <!-- Noise Overlay -->
 <div class="noise-overlay"></div>
-
 <!-- Header -->
 <header>
-  <h1 id="appTitle">🧭 <span data-i18n="appName">Compass</span></h1>
-  <div class="privacy-note" id="privacyNote"></div>
-  <div class="toolbar">
-    <button onclick="openModal('settingsModal')" data-i18n="navSettings">Settings</button>
-    <button onclick="exportAll()" data-i18n="navExport">Export</button>
-    <label class="import-btn">
-      <span data-i18n="navImport">Import</span>
-      <input type="file" accept=".json" onchange="importAll(event)" style="display:none">
-    </label>
-  </div>
+<h1 id="appTitle">🧭 <span data-i18n="appName">Compass</span></h1>
+<div class="privacy-note" id="privacyNote"></div>
+<div class="toolbar">
+<button onclick="openModal('settingsModal'); hideSettingsBadge();" data-i18n="navSettings" id="settingsBtnWrap">
+  Settings
+  <span id="settingsBadge" class="settings-badge hidden">●</span>
+</button>
+<button onclick="exportAll()" data-i18n="navExport">Export</button>
+<label class="import-btn">
+<span data-i18n="navImport">Import</span>
+<input type="file" accept=".json" onchange="importAll(event)" style="display:none">
+</label>
+</div>
 </header>
-
 <!-- Links Container -->
 <div class="container" id="app"></div>
-
 <!-- Bottom Search Dock -->
 <div class="search-dock">
-  <div class="search-dock-inner">
-    <form class="search-container" onsubmit="doSearch(event)">
-      <input type="text" id="searchInput" placeholder="Search or enter URL..." autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button type="submit">→</button>
-    </form>
-  </div>
+<div class="search-dock-inner">
+<form class="search-container" onsubmit="doSearch(event)">
+<input type="text" id="searchInput" placeholder="Search or enter URL..." autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="submit">→</button>
+</form>
 </div>
-
+</div>
 <!-- Add Link Modal -->
 <div class="modal-overlay" id="addModal">
-  <div class="modal">
-    <h3 data-i18n="addLink">Add Link</h3>
-    <input type="url" id="linkUrl" placeholder="https://example.com">
-    <input type="text" id="linkTitle" placeholder="Name (optional)">
-    <input type="text" id="linkGroup" placeholder="Group (e.g. Work)">
-    <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal('addModal')" data-i18n="cancel">Cancel</button>
-      <button class="btn-primary" onclick="addLink()" data-i18n="add">Add</button>
-    </div>
-  </div>
+<div class="modal">
+<h3 data-i18n="addLink">Add Link</h3>
+<input type="url" id="linkUrl" placeholder="https://example.com">
+<input type="text" id="linkTitle" placeholder="Name (optional)">
+<input type="text" id="linkGroup" placeholder="Group (e.g. Work)">
+<div class="modal-actions">
+<button class="btn-cancel" onclick="closeModal('addModal')" data-i18n="cancel">Cancel</button>
+<button class="btn-primary" onclick="addLink()" data-i18n="add">Add</button>
 </div>
-
+</div>
+</div>
 <!-- Settings Modal -->
 <div class="modal-overlay" id="settingsModal">
-  <div class="modal settings-modal">
-    <h3 data-i18n="settings">Settings</h3>
-
-    <div class="settings-row">
-      <span class="settings-label">🌐 Language</span>
-      <div class="lang-row">
-        <label><input type="radio" name="lang" value="en"> English</label>
-        <label><input type="radio" name="lang" value="zh"> 中文</label>
-      </div>
-    </div>
-
-    <div class="settings-row">
-      <span class="settings-label" data-i18n="theme">Theme</span>
-      <div class="theme-grid">
-        <div class="theme-swatch silver" data-theme="silver"></div>
-        <div class="theme-swatch indigo" data-theme="indigo"></div>
-        <div class="theme-swatch sky" data-theme="sky"></div>
-        <div class="theme-swatch mono" data-theme="mono"></div>
-        <div class="theme-swatch sunset" data-theme="sunset"></div>
-        <div class="theme-swatch forest" data-theme="forest"></div>
-        <div class="theme-swatch pro" data-theme="pro"></div>
-      </div>
-    </div>
-
-    <div class="settings-row">
-      <input type="text" id="bgImageUrl" placeholder="Or paste custom image URL...">
-      <button class="btn-small" onclick="setCustomBg()">Set</button>
-    </div>
-
-    <div class="settings-row">
-      <span class="settings-label" data-i18n="engine">Search engine</span>
-      <div class="search-mode-row">
-        <label><input type="radio" name="sm" value="auto"> <span data-i18n="auto">Auto</span></label>
-        <label><input type="radio" name="sm" value="google"> Google</label>
-        <label><input type="radio" name="sm" value="bing"> Bing</label>
-        <label><input type="radio" name="sm" value="baidu"> Baidu</label>
-      </div>
-    </div>
-
-    <div class="settings-row">
-      <label class="toggle-row">
-        <input type="checkbox" id="cacheToggle">
-        <span data-i18n="cacheLabel">Enable local cache</span>
-      </label>
-    </div>
-
-    <div class="modal-actions">
-      <button class="btn-danger-outline" onclick="clearCache()" data-i18n="clearCache">Clear Cache</button>
-      <button class="btn-primary" onclick="closeModal('settingsModal')" data-i18n="done">Done</button>
-    </div>
-  </div>
+<div class="modal settings-modal">
+<h3 data-i18n="settings">Settings</h3>
+<div class="settings-row">
+<span class="settings-label">🌐 Language</span>
+<div class="lang-row">
+<label><input type="radio" name="lang" value="en"> English</label>
+<label><input type="radio" name="lang" value="zh"> 中文</label>
 </div>
-
+</div>
+<div class="settings-row">
+<span class="settings-label" data-i18n="theme">Theme</span>
+<div class="theme-grid">
+<div class="theme-swatch silver" data-theme="silver"></div>
+<div class="theme-swatch indigo" data-theme="indigo"></div>
+<div class="theme-swatch sky" data-theme="sky"></div>
+<div class="theme-swatch mono" data-theme="mono"></div>
+<div class="theme-swatch sunset" data-theme="sunset"></div>
+<div class="theme-swatch forest" data-theme="forest"></div>
+<div class="theme-swatch pro" data-theme="pro"></div>
+</div>
+</div>
+<div class="settings-row">
+<input type="text" id="bgImageUrl" placeholder="Or paste custom image URL...">
+<button class="btn-small" onclick="setCustomBg()">Set</button>
+</div>
+<div class="settings-row">
+<span class="settings-label" data-i18n="engine">Search engine</span>
+<div class="search-mode-row">
+<label><input type="radio" name="sm" value="auto"> <span data-i18n="auto">Auto</span></label>
+<label><input type="radio" name="sm" value="google"> Google</label>
+<label><input type="radio" name="sm" value="bing"> Bing</label>
+<label><input type="radio" name="sm" value="baidu"> Baidu</label>
+</div>
+</div>
+<div class="settings-row">
+<label class="toggle-row">
+<input type="checkbox" id="cacheToggle">
+<span data-i18n="cacheLabel">Enable local cache</span>
+</label>
+</div>
+<div class="modal-actions">
+<button class="btn-danger-outline" onclick="clearCache()" data-i18n="clearCache">Clear Cache</button>
+<button class="btn-small" onclick="checkRemoteUpdate()" style="margin-right:auto;">🔄 Check Updates</button>
+<button class="btn-primary" onclick="closeModal('settingsModal')" data-i18n="done">Done</button>
+</div>
+</div>
+</div>
 <!-- Rename Modal -->
 <div class="modal-overlay" id="renameModal">
-  <div class="modal">
-    <h3 id="renameTitle">Rename</h3>
-    <input type="text" id="renameInput" placeholder="New name...">
-    <div class="modal-actions">
-      <button class="btn-cancel" id="renameCancel" data-i18n="cancel">Cancel</button>
-      <button class="btn-primary" id="renameOk" data-i18n="add">OK</button>
-    </div>
-  </div>
+<div class="modal">
+<h3 id="renameTitle">Rename</h3>
+<input type="text" id="renameInput" placeholder="New name...">
+<div class="modal-actions">
+<button class="btn-cancel" id="renameCancel" data-i18n="cancel">Cancel</button>
+<button class="btn-primary" id="renameOk" data-i18n="add">OK</button>
 </div>
-
+</div>
+</div>
 <!-- Confirm Modal -->
 <div class="modal-overlay" id="confirmModal">
-  <div class="modal">
-    <h3 id="confirmTitle">Are you sure?</h3>
-    <p id="confirmMsg" style="color:var(--text-secondary);font-size:14px;margin-bottom:16px"></p>
-    <div class="modal-actions">
-      <button class="btn-cancel" id="confirmCancel" data-i18n="cancel">Cancel</button>
-      <button class="btn-danger" id="confirmOk" data-i18n="delete">Delete</button>
-    </div>
-  </div>
+<div class="modal">
+<h3 id="confirmTitle">Are you sure?</h3>
+<p id="confirmMsg" style="color:var(--text-secondary);font-size:14px;margin-bottom:16px"></p>
+<div class="modal-actions">
+<button class="btn-cancel" id="confirmCancel" data-i18n="cancel">Cancel</button>
+<button class="btn-danger" id="confirmOk" data-i18n="delete">Delete</button>
 </div>
-
+</div>
+</div>
+<!-- Sync Preview Modal -->
+<div class="modal-overlay" id="syncPreviewModal">
+<div class="modal" style="max-width: 480px;">
+<h3>📡 Sync Preview</h3>
+<div id="syncPreviewContent"></div>
+<div class="modal-actions">
+<button class="btn-cancel" onclick="closeModal('syncPreviewModal')">Cancel</button>
+<button class="btn-primary" id="syncApplyBtn" onclick="applySyncPreview()">Apply</button>
+</div>
+</div>
+</div>
 <!-- Toast Host -->
 <div id="toastHost"></div>
-
 <!-- Update Banner -->
 <div id="updateBanner" class="update-banner hidden">
-  <span id="updateText" data-i18n="updateTitle">🆕 A new version is available</span>
-  <button id="updateBtn" data-i18n="updateBtn">Update</button>
+<span id="updateText" data-i18n="updateTitle">🆕 A new version is available</span>
+<button id="updateBtn" data-i18n="updateBtn">Update</button>
 </div>
-
 <script src="script.js"></script>
 </body>
 </html>
