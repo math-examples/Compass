@@ -1,3 +1,4 @@
+/* ===== js/i18n.js ===== */
 const I18N = {
 en: {
 appName: 'Compass',
@@ -15,24 +16,36 @@ languageLabel: '🌐 Language',
 engineGoogle: 'Google',
 engineBing: 'Bing',
 engineBaidu: 'Baidu',
+bgSelectImage: 'Choose from Device',
+bgPasteUrl: 'Paste URL',
+bgNone: 'No background',
+bgLoading: 'Loading...',
+bgSet: 'Background set',
+bgFail: 'Failed to load image',
+bgInvalid: 'Please select an image',
 // --- Sync Preview ---
 syncPreviewTitle: '📡 Sync Preview',
-
 // --- Pull-to-refresh ---
 pullDown: '↓ Pull to check bookmarks',
 pullRelease: '↑ Release to check bookmarks',
 pullChecking: '⟳ Checking…',
 pullUpToDate: '✓ Up to date',
-
 // --- Toasts ---
 fetching: 'Fetching...',
 noUpdates: 'No bookmark updates found',
 synced: 'Synced: +{n}',
 alreadyUpToDate: 'Already up to date',
-settings: 'Settings', customBg: 'Or paste custom image URL...',
-engine: 'Search engine', auto: 'Auto', google: 'Google', bing: 'Bing', baidu: 'Baidu',
-cacheLabel: 'Enable local cache (save data in browser)', clearCache: 'Clear Cache', done: 'Done',
+// --- Settings keys (consolidated, no duplicates) ---
+settings: 'Settings',
+theme: 'Theme',
+customBg: 'Or paste custom image URL...',
+engine: 'Search engine',
+auto: 'Auto', google: 'Google', bing: 'Bing', baidu: 'Baidu',
+cacheLabel: 'Enable local cache (save data in browser)',
+clearCache: 'Clear Cache',
+done: 'Done',
 versionCheck: 'App updates automatically. New versions install on next launch.',
+// --- Other UI ---
 empty: 'No links yet.<br>Tap <b>Import</b> to load your saved links,<br>or use the + button in a group to add new ones.<br><br><small>⚠️ Nothing is saved automatically.<br>Export to keep your changes.</small>',
 delTitle: 'Delete this link?', delMsg: 'This cannot be undone.',
 delGroupTitle: 'Delete group?', delGroupMsg: 'All links in this group will be removed.',
@@ -69,24 +82,36 @@ languageLabel: '🌐 语言',
 engineGoogle: '谷歌',
 engineBing: '必应',
 engineBaidu: '百度',
+bgSelectImage: '从设备选择',
+bgPasteUrl: '粘贴链接',
+bgNone: '无背景',
+bgLoading: '加载中...',
+bgSet: '背景已设置',
+bgFail: '图片加载失败',
+bgInvalid: '请选择图片',
 // --- Sync Preview ---
 syncPreviewTitle: '📡 同步预览',
-
 // --- Pull-to-refresh ---
 pullDown: '↓ 下拉检查书签',
 pullRelease: '↑ 松开检查书签',
 pullChecking: '⟳ 检查中…',
 pullUpToDate: '✓ 已是最新',
-
 // --- Toasts ---
 fetching: '正在获取…',
 noUpdates: '未发现书签更新',
 synced: '已同步: +{n}',
 alreadyUpToDate: '已是最新',
-settings: '设置', customBg: '或粘贴自定义背景图 URL…',
-engine: '搜索引擎', auto: '自动', google: '谷歌', bing: '必应', baidu: '百度',
-cacheLabel: '启用本地缓存（将数据存到浏览器）', clearCache: '清除缓存', done: '完成',
+// --- Settings keys (consolidated, no duplicates) ---
+settings: '设置',
+theme: '主题',
+customBg: '或粘贴自定义背景图 URL…',
+engine: '搜索引擎',
+auto: '自动', google: '谷歌', bing: '必应', baidu: '百度',
+cacheLabel: '启用本地缓存（将数据存到浏览器）',
+clearCache: '清除缓存',
+done: '完成',
 versionCheck: '应用自动检测更新，新版本将在下次启动时生效。',
+// --- Other UI ---
 empty: '还没有链接。<br>点「导入」加载已保存的链接，<br>或点分组里的 + 新建。<br><br><small>⚠️ 不会自动保存。<br>导出才能保留更改。</small>',
 delTitle: '删除这个链接？', delMsg: '此操作无法撤销。',
 delGroupTitle: '删除分组？', delGroupMsg: '该分组下的所有链接都会被移除。',
@@ -107,10 +132,12 @@ importUrlOk: '已从 URL 导入 {n} 条链接',
 importUrlFail: '无法访问此 URL。请检查 CORS 设置或使用 jsDelivr。'
 }
 };
+
 let LANG = 'en';
 try {
 LANG = localStorage.getItem('compassLang') || (navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en');
 } catch {}
+
 function L(key, vars) {
 let s = (I18N[LANG] && I18N[LANG][key]) || key;
 if (vars) { for (const p in vars) s = s.replace('{' + p + '}', vars[p]); }

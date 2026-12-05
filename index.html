@@ -14,6 +14,7 @@
 <meta property="og:description" content="Your links. Your themes. Zero tracking.">
 <meta property="og:image" content="https://math-examples.github.io/Compass/og-image.png">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/bg-picker.css">
 </head>
 <body>
 <!-- Noise Overlay -->
@@ -80,23 +81,29 @@
 <label><input type="radio" name="lang" value="zh"> 中文</label>
 </div>
 </div>
-<!-- Theme -->
 <div class="settings-row">
-<span class="settings-label" data-i18n="theme">Theme</span>
-<div class="theme-grid">
-<div class="theme-swatch silver" data-theme="silver"></div>
-<div class="theme-swatch indigo" data-theme="indigo"></div>
-<div class="theme-swatch sky" data-theme="sky"></div>
-<div class="theme-swatch mono" data-theme="mono"></div>
-<div class="theme-swatch sunset" data-theme="sunset"></div>
-<div class="theme-swatch forest" data-theme="forest"></div>
-<div class="theme-swatch pro" data-theme="pro"></div>
-</div>
-</div>
-<!-- Custom Background -->
-<div class="settings-row">
-<input type="text" id="bgImageUrl" data-i18n-placeholder="customBg">
-<button class="btn-small" onclick="setCustomBg()" data-i18n="setBtn">Set</button>
+  <span class="settings-label" data-i18n="theme">Theme</span>
+  <div class="theme-grid">
+    <div class="theme-swatch silver" data-theme="silver"></div>
+    <div class="theme-swatch indigo" data-theme="indigo"></div>
+    <div class="theme-swatch sky" data-theme="sky"></div>
+    <div class="theme-swatch mono" data-theme="mono"></div>
+    <div class="theme-swatch sunset" data-theme="sunset"></div>
+    <div class="theme-swatch forest" data-theme="forest"></div>
+    <div class="theme-swatch pro" data-theme="pro"></div>
+    <!-- Image: Choose from device -->
+    <label class="theme-swatch bg-device" title="Choose photo">
+      <input type="file" accept="image/*" onchange="setLocalBg(event)" style="display:none">
+    </label>
+    <!-- Image: Paste URL -->
+    <div class="theme-swatch bg-url-trigger" onclick="toggleBgUrl()" title="Paste URL"></div>
+  </div>
+  <div id="bgUrlExpand" class="bg-url-expand">
+    <div class="bg-url-input-row">
+      <input type="text" id="bgImageUrl" data-i18n-placeholder="customBg" placeholder="https://...">
+      <button class="btn-small" onclick="setCustomBgFromExpand()">Set</button>
+    </div>
+  </div>
 </div>
 <!-- Import from URL -->
 <div class="settings-row">
@@ -183,5 +190,6 @@
 <script src="js/import.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/script.js"></script>
+<script src="js/bg-picker.js"></script>
 </body>
 </html>

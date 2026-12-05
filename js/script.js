@@ -92,24 +92,21 @@ note.innerHTML = (cacheEnabled && !FORCE_NO_CACHE) ? L('privacyLocal') : L('priv
 
 /* ===== Theme ===== */
 function applyTheme() {
-document.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('active'));
-const active = document.querySelector(`[data-theme="${currentTheme}"]`);
-if (active) active.classList.add('active');
-const themeObj = themes[currentTheme] || themes.silver;
-if (customBg) {
-document.body.style.background = `url(${customBg}) center/cover`;
-document.body.classList.add('bg-image');
-} else {
-document.body.classList.remove('bg-image');
-document.body.style.background = themeObj.bg;
+  // Only remove active from color swatches, NOT image swatches
+  document.querySelectorAll('.theme-swatch[data-theme]').forEach(s => s.classList.remove('active'));
+  const active = document.querySelector(`.theme-swatch[data-theme="${currentTheme}"]`);
+  if (active) active.classList.add('active');
+  
+  const themeObj = themes[currentTheme] || themes.silver;
+  if (customBg) {
+    document.body.style.background = `url(${customBg}) center/cover`;
+    document.body.classList.add('bg-image');
+  } else {
+    document.body.classList.remove('bg-image');
+    document.body.style.background = themeObj.bg;
+  }
+  document.documentElement.style.setProperty('--theme-tint', themeObj.tint);
 }
-document.documentElement.style.setProperty('--theme-tint', themeObj.tint);
-}
-function setCustomBg() {
-const u = document.getElementById('bgImageUrl').value.trim();
-if (u) { enableCache(); customBg = u; applyTheme(); saveToCache(); toast(L('bgOk'), 'ok'); }
-}
-
 /* ===== i18n ===== */
 function applyI18n() {
 document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (I18N[LANG] && I18N[LANG][k]) el.textContent = I18N[LANG][k]; });
@@ -231,7 +228,8 @@ document.getElementById('confirmCancel').onclick = () => { document.getElementBy
 document.getElementById('renameOk').onclick = () => { document.getElementById('renameModal').style.display = 'none'; if (window.promptResolver) { window.promptResolver(document.getElementById('renameInput').value.trim()); window.promptResolver = null; } haptic(); };
 document.getElementById('renameCancel').onclick = () => { document.getElementById('renameModal').style.display = 'none'; if (window.promptResolver) { window.promptResolver(null); window.promptResolver = null; } haptic(); };
 document.getElementById('renameInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('renameOk').click(); if (e.key === 'Escape') document.getElementById('renameCancel').click(); });
-document.querySelectorAll('.theme-swatch').forEach(swatch => { swatch.addEventListener('click', () => { enableCache(); currentTheme = swatch.dataset.theme; customBg = ''; const bgInput = document.getElementById('bgImageUrl'); if (bgInput) bgInput.value = ''; applyTheme(); saveToCache(); toast(L('themeOk'), 'ok'); haptic(); }); });
+// Theme grid — handled by bg-picker.js
+if (typeof initUnifiedThemeGrid === 'function') initUnifiedThemeGrid();
 document.querySelectorAll('input[name="lang"]').forEach(r => { r.addEventListener('change', () => { if (r.checked) { LANG = r.value; localStorage.setItem('compassLang', LANG); applyI18n(); saveToCache(); toast(L('themeOk'), 'ok'); haptic(); } }); });
 document.querySelectorAll('input[name="sm"]').forEach(r => { r.addEventListener('change', function () { if (this.checked) { searchMode = this.value; saveToCache(); toast(L('searchModeSet'), 'ok'); haptic(); } }); });
 const ct = document.getElementById('cacheToggle'); if (ct) ct.addEventListener('change', toggleCache);
@@ -244,6 +242,7 @@ if (cacheEnabled) { loadFromCache(); }
 const ct = document.getElementById('cacheToggle');
 if (ct) ct.checked = cacheEnabled;
 updatePrivacyNote(); applyTheme(); applyI18n(); render();
+if (typeof updateThemeGridActive === 'function') updateThemeGridActive();
 document.querySelectorAll('input[name="sm"]').forEach(radio => { if (radio.value === searchMode) radio.checked = true; });
 showPendingUpdateIfAny();
 });

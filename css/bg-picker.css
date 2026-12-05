@@ -1,0 +1,164 @@
+.bg-preview-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; margin-bottom: 12px;
+  background: rgba(142,142,147,0.1);
+  border: 0.5px solid var(--card-border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass);
+}
+.bg-preview-row:active { transform: scale(0.97); background: rgba(142,142,147,0.15); }
+
+.bg-preview-thumb {
+  width: 44px; height: 44px; border-radius: 10px;
+  background-size: cover; background-position: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.bg-preview-info { flex: 1; min-width: 0; }
+.bg-preview-title { font-size: 14px; font-weight: 500; color: var(--text); }
+.bg-preview-sub { font-size: 12px; color: var(--text-secondary); }
+
+.bg-clear-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: none; background: rgba(142,142,147,0.25); color: var(--text);
+  font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+.bg-clear-btn:active { transform: scale(0.85); background: var(--danger); color: white; }
+
+/* Action group — like iOS grouped table view */
+.bg-actions {
+  background: rgba(142,142,147,0.08);
+  border: 0.5px solid var(--card-border);
+  border-radius: 14px; overflow: hidden;
+  backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass);
+}
+.bg-action-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; cursor: pointer;
+  transition: background 0.15s;
+  font-size: 15px; color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+.bg-action-btn:active { background: rgba(142,142,147,0.15); }
+.bg-action-icon { font-size: 20px; width: 24px; text-align: center; flex-shrink: 0; }
+
+.bg-action-divider { height: 0.5px; background: var(--card-border); margin-left: 52px; }
+
+.bg-url-row {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 52px;
+}
+.bg-url-row input {
+  flex: 1; border: none; background: none; font-size: 14px;
+  color: var(--text); outline: none; font-family: inherit;
+}
+.bg-url-row input::placeholder { color: var(--text-secondary); }
+/* ===== Collapsible URL Input ===== */
+.bg-url-chevron {
+  margin-left: auto;
+  font-size: 20px;
+  color: var(--text-secondary);
+  transition: transform 0.25s var(--ease);
+  font-weight: 300;
+}
+.bg-url-chevron.open {
+  transform: rotate(90deg);
+}
+
+.bg-url-expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s var(--ease), padding 0.3s var(--ease), opacity 0.2s;
+  opacity: 0;
+  padding: 0 12px;
+}
+.bg-url-expand.open {
+  max-height: 60px;
+  padding: 8px 12px 12px;
+  opacity: 1;
+}
+
+.bg-url-input-row {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(142,142,147,0.1);
+  border-radius: 10px; padding: 4px 4px 4px 12px;
+  border: 0.5px solid var(--card-border);
+}
+.bg-url-input-row input {
+  flex: 1; border: none; background: none; font-size: 14px;
+  color: var(--text); outline: none; font-family: inherit;
+}
+.bg-url-input-row input::placeholder { color: var(--text-secondary); }
+.bg-url-input-row input:focus { /* nothing extra, already clean */ }
+/* ===== Unified Theme Grid Additions ===== */
+
+/* Device photo button */
+.theme-swatch.bg-device {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.theme-swatch.bg-device::after {
+  content: '📁';
+  font-size: 18px;
+}
+.theme-swatch.bg-device:active { transform: scale(0.88); }
+@media (hover: hover) {
+  .theme-swatch.bg-device:hover { transform: scale(1.04); }
+}
+
+/* URL trigger button */
+.theme-swatch.bg-url-trigger {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.theme-swatch.bg-url-trigger::after {
+  content: '🔗';
+  font-size: 16px;
+}
+.theme-swatch.bg-url-trigger:active { transform: scale(0.88); }
+@media (hover: hover) {
+  .theme-swatch.bg-url-trigger:hover { transform: scale(1.04); }
+}
+
+/* Active state for image swatches */
+.theme-swatch.bg-device.active,
+.theme-swatch.bg-url-trigger.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0,122,255,0.35), inset 0 0 0 0.5px rgba(0,0,0,0.08);
+  transform: scale(0.96);
+}
+
+/* URL expand below grid */
+.bg-url-expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s var(--ease), margin 0.3s var(--ease), opacity 0.2s;
+  opacity: 0;
+  margin-top: 0;
+}
+.bg-url-expand.open {
+  max-height: 60px;
+  margin-top: 12px;
+  opacity: 1;
+}
+
+.bg-url-input-row {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(142,142,147,0.1);
+  border-radius: 12px; padding: 4px 4px 4px 14px;
+  border: 0.5px solid var(--card-border);
+}
+.bg-url-input-row input {
+  flex: 1; border: none; background: none; font-size: 14px;
+  color: var(--text); outline: none; font-family: inherit;
+}
+.bg-url-input-row input::placeholder { color: var(--text-secondary); }
