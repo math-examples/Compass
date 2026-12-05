@@ -1,7 +1,8 @@
 const STATIC = 'compass-static-v2';
 const ASSETS = [
   './', './index.html', './css/styles.css',
-  './js/i18n.js', './js/themes.js', './js/script.js',
+  './js/i18n.js', './js/themes.js',
+  './js/ui.js', './js/import.js', './js/sync.js', './js/script.js',
   './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-512-maskable.png',
   './apple-touch-icon.png', './og-image.png'
