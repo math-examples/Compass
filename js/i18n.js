@@ -23,6 +23,11 @@ bgLoading: 'Loading...',
 bgSet: 'Background set',
 bgFail: 'Failed to load image',
 bgInvalid: 'Please select an image',
+dataGroup: '📦 Data',
+navImportUrl: 'URL',
+importUrlPlaceholder: 'Paste URL...',
+importUrlHint: 'Use jsDelivr/GitHub URL, or ensure CORS is enabled',
+importBtn: 'Import',
 // --- Sync Preview ---
 syncPreviewTitle: '📡 Sync Preview',
 // --- Pull-to-refresh ---
@@ -89,6 +94,11 @@ bgLoading: '加载中...',
 bgSet: '背景已设置',
 bgFail: '图片加载失败',
 bgInvalid: '请选择图片',
+dataGroup: '📦 数据',
+navImportUrl: '网址',
+importUrlPlaceholder: '粘贴链接...',
+importUrlHint: '使用 jsDelivr/GitHub 链接，或确保服务器已开启 CORS',
+importBtn: '导入',
 // --- Sync Preview ---
 syncPreviewTitle: '📡 同步预览',
 // --- Pull-to-refresh ---

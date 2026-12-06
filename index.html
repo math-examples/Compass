@@ -19,24 +19,27 @@
 <body>
 <!-- Noise Overlay -->
 <div class="noise-overlay"></div>
-<!-- Header -->
 <header>
-<h1 id="appTitle">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;">
-<circle cx="12" cy="12" r="10"/>
-<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"/>
-</svg>
-<span data-i18n="appName">Compass</span>
-</h1>
-<div class="privacy-note" id="privacyNote"></div>
-<div class="toolbar">
-<button onclick="openModal('settingsModal')" data-i18n="navSettings">Settings</button>
-<button onclick="exportAll()" data-i18n="navExport">Export</button>
-<label class="import-btn">
-<span data-i18n="navImport">Import</span>
-<input type="file" accept=".json,.html" onchange="importAll(event)" style="display:none">
-</label>
-</div>
+  <div class="header-row">
+    <!-- 左侧占位，和右侧齿轮等宽 -->
+    <div class="header-side-placeholder"></div>
+    <!-- 标题 -->
+    <h1 id="appTitle">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;">
+        <circle cx="12" cy="12" r="10"/>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"/>
+      </svg>
+      <span data-i18n="appName">Compass</span>
+    </h1>
+    <!-- 右侧齿轮 -->
+    <button class="settings-gear-btn" onclick="openModal('settingsModal')" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </div>
+  <div class="privacy-note" id="privacyNote"></div>
 </header>
 <!-- Links Container -->
 <div class="container" id="app"></div>
@@ -73,6 +76,7 @@
 <h3 data-i18n="settings">Settings</h3>
 </div>
 <div class="settings-body">
+
 <!-- Language -->
 <div class="settings-row">
 <span class="settings-label" data-i18n="languageLabel">🌐 Language</span>
@@ -81,37 +85,70 @@
 <label><input type="radio" name="lang" value="zh"> 中文</label>
 </div>
 </div>
+
+<!-- Theme -->
 <div class="settings-row">
-  <span class="settings-label" data-i18n="theme">Theme</span>
-  <div class="theme-grid">
-    <div class="theme-swatch silver" data-theme="silver"></div>
-    <div class="theme-swatch indigo" data-theme="indigo"></div>
-    <div class="theme-swatch sky" data-theme="sky"></div>
-    <div class="theme-swatch mono" data-theme="mono"></div>
-    <div class="theme-swatch sunset" data-theme="sunset"></div>
-    <div class="theme-swatch forest" data-theme="forest"></div>
-    <div class="theme-swatch pro" data-theme="pro"></div>
-    <!-- Image: Choose from device -->
-    <label class="theme-swatch bg-device" title="Choose photo">
-      <input type="file" accept="image/*" onchange="setLocalBg(event)" style="display:none">
-    </label>
-    <!-- Image: Paste URL -->
-    <div class="theme-swatch bg-url-trigger" onclick="toggleBgUrl()" title="Paste URL"></div>
-  </div>
-  <div id="bgUrlExpand" class="bg-url-expand">
-    <div class="bg-url-input-row">
-      <input type="text" id="bgImageUrl" data-i18n-placeholder="customBg" placeholder="https://...">
-      <button class="btn-small" onclick="setCustomBgFromExpand()">Set</button>
-    </div>
-  </div>
+<span class="settings-label" data-i18n="theme">Theme</span>
+<div class="theme-grid">
+<div class="theme-swatch silver" data-theme="silver"></div>
+<div class="theme-swatch indigo" data-theme="indigo"></div>
+<div class="theme-swatch sky" data-theme="sky"></div>
+<div class="theme-swatch mono" data-theme="mono"></div>
+<div class="theme-swatch sunset" data-theme="sunset"></div>
+<div class="theme-swatch forest" data-theme="forest"></div>
+<div class="theme-swatch pro" data-theme="pro"></div>
+<label class="theme-swatch bg-device" title="Choose photo">
+<input type="file" accept="image/*" onchange="setLocalBg(event)" style="display:none">
+</label>
+<div class="theme-swatch bg-url-trigger" onclick="toggleBgUrl()" title="Paste URL"></div>
 </div>
+<div id="bgUrlExpand" class="bg-url-expand">
+<div class="bg-url-input-row">
+<input type="text" id="bgImageUrl" data-i18n-placeholder="customBg" placeholder="https://...">
+<button class="btn-small" onclick="setCustomBgFromExpand()">Set</button>
+</div>
+</div>
+</div>
+
+<!-- Data Management -->
+<div class="settings-row">
+<span class="settings-label" data-i18n="dataGroup">📦 Data</span>
+<div class="data-actions-grid">
 <!-- Import from URL -->
-<div class="settings-row">
-<span class="settings-label" data-i18n="importUrlLabel">📥 Import from URL</span>
-<input type="text" id="importUrl" placeholder="https://cdn.jsdelivr.net/gh/.../bookmarks.json">
-<button class="btn-small" onclick="importFromUrl()" data-i18n="importBtn">Import</button>
-<div class="settings-hint" data-i18n="importUrlHint">Tip: Use jsDelivr/GitHub URL, or ensure your server has CORS enabled.</div>
+<div class="data-action-card" onclick="toggleImportUrl()" id="importUrlCard">
+<svg class="sf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 8v7.5M8.5 13L12 16.5L15.5 13"/>
+</svg>
+<span class="data-action-label" data-i18n="navImportUrl">URL</span>
 </div>
+<!-- Import file -->
+<label class="data-action-card">
+<svg class="sf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 7.5C3 6.1 4.1 5 5.5 5h3.5l2 2.5h8c1.4 0 2.5 1.1 2.5 2.5V17c0 1.4-1.1 2.5-2.5 2.5H5.5C4.1 19.5 3 18.4 3 17V7.5z"/>
+</svg>
+<span class="data-action-label" data-i18n="navImport">Import</span>
+<input type="file" accept=".json,.html" onchange="importAll(event)" style="display:none">
+</label>
+<!-- Export -->
+<div class="data-action-card" onclick="exportAll()">
+<svg class="sf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21V9.5M7.5 14L12 9.5L16.5 14"/>
+<path d="M6.5 13v4.5c0 .8.7 1.5 1.5 1.5h8c.8 0 1.5-.7 1.5-1.5V13"/>
+</svg>
+<span class="data-action-label" data-i18n="navExport">Export</span>
+</div>
+</div>
+<!-- Collapsible: input + hint together -->
+<div id="importUrlExpand" class="data-url-expand">
+<div class="data-url-input-row">
+<input type="text" id="importUrl" data-i18n-placeholder="importUrlPlaceholder" placeholder="https://...">
+<button class="btn-small" onclick="importFromUrlAndCollapse()" data-i18n="importBtn">Import</button>
+</div>
+<div class="data-url-hint" data-i18n="importUrlHint">Use jsDelivr/GitHub URL, or ensure CORS is enabled</div>
+</div>
+</div>
+
 <!-- Search Engine -->
 <div class="settings-row">
 <span class="settings-label" data-i18n="engine">Search engine</span>
@@ -122,6 +159,7 @@
 <label><input type="radio" name="sm" value="baidu"> <span data-i18n="engineBaidu">Baidu</span></label>
 </div>
 </div>
+
 <!-- Cache Toggle -->
 <div class="settings-row">
 <label class="toggle-row">
@@ -129,7 +167,8 @@
 <span data-i18n="cacheLabel">Enable local cache</span>
 </label>
 </div>
-<!-- Footer actions: version status + clear cache only -->
+
+<!-- Footer -->
 <div class="settings-footer-actions">
 <div class="version-status" id="versionStatus">
 <span data-i18n="versionCheck">App updates automatically. New versions install on next launch.</span>
@@ -138,12 +177,14 @@
 <span data-i18n="clearCache">Clear Cache</span>
 </button>
 </div>
-</div>
+
+</div><!-- /settings-body -->
 <div class="settings-done-wrapper">
-<button class="primary-btn settings-done-btn" onclick="closeModal('settingsModal')" data-i18n="done">Done</button>
+<button class="settings-done-btn" onclick="closeModal('settingsModal')" data-i18n="done">Done</button>
 </div>
 </div>
 </div>
+
 <!-- Rename Modal -->
 <div class="modal-overlay" id="renameModal">
 <div class="modal">
@@ -191,5 +232,6 @@
 <script src="js/sync.js"></script>
 <script src="js/script.js"></script>
 <script src="js/bg-picker.js"></script>
+<script src="js/settings-ui.js"></script>
 </body>
 </html>
