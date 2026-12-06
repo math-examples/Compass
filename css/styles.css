@@ -66,6 +66,8 @@ body {
   transition: background 0.8s ease;
   animation: pageFadeIn 0.4s ease-out;
   overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  overflow-x: hidden;
 }
 
 /* inner scrollers opt out of chaining */
@@ -164,7 +166,7 @@ header h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bo
 .search-container button:active { background: var(--primary-pressed); transform: scale(0.92); }
 
 /* ===== Container & Groups ===== */
-.container { max-width: 1000px; margin: 0 auto; }
+.container { max-width: 1000px; margin: 0 auto; overflow-x: hidden;}
 
 .group {
   margin-bottom: var(--sp-lg); background: var(--card-bg); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass);

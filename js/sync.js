@@ -76,8 +76,7 @@ const pullIndicator = document.getElementById('pullIndicator');
 const pullIndicatorText = document.getElementById('pullIndicatorText');
 
 function isAnyModalOpen() {
-  return document.querySelectorAll('.modal-overlay').length > 0 &&
-    Array.from(document.querySelectorAll('.modal-overlay')).some(m => m.style.display === 'flex');
+  return Array.from(document.querySelectorAll('.modal-overlay')).some(m => m.style.display === 'flex');
 }
 
 function handleTouchStart(e) {

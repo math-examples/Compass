@@ -1,6 +1,4 @@
-/* ===== js/bg-picker.js ===== */
-// Depends on globals from script.js: enableCache, applyTheme, saveToCache, toast, haptic, L, customBg, currentTheme, setCustomBg
-
+// Depends on globals from script.js: enableCache, applyTheme, saveToCache, toast, haptic, L, customBg, currentTheme
 /* ===== Image Compression ===== */
 function compressImage(file, maxWidth = 1080, quality = 0.72) {
   return new Promise((resolve, reject) => {
@@ -14,13 +12,14 @@ function compressImage(file, maxWidth = 1080, quality = 0.72) {
       canvas.width = img.width * scale;
       canvas.height = img.height * scale;
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      resolve(canvas.toDataURL('image/jpeg', quality));
+      // Preserve PNG transparency; use JPEG for others
+      const format = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+      resolve(canvas.toDataURL(format, quality));
     };
     img.onerror = reject;
     reader.readAsDataURL(file);
   });
 }
-
 /* ===== Choose from Device ===== */
 window.setLocalBg = function(e) {
   const file = e.target.files[0];
@@ -101,7 +100,7 @@ window.setCustomBgFromExpand = function() {
   applyTheme();
   saveToCache();
   updateThemeGridActive();
-  toast('Background set', 'ok');
+  toast(L('bgSet'), 'ok');
   haptic();
   if (bgUrlExpanded) toggleBgUrl();
 };
@@ -117,5 +116,16 @@ document.addEventListener('click', (e) => {
 });
 
 /* ===== Expose init for script.js ===== */
+/* ===== setCustomBg alias (for applyTheme compatibility) ===== */
+window.setCustomBg = function(url) {
+  if (!url) return;
+  enableCache();
+  customBg = url;
+  applyTheme();
+  saveToCache();
+  updateThemeGridActive();
+  toast(L('bgSet'), 'ok');
+  haptic();
+};
 window.initUnifiedThemeGrid = initUnifiedThemeGrid;
 window.updateThemeGridActive = updateThemeGridActive;

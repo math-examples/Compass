@@ -1,8 +1,9 @@
-const STATIC = 'compass-static-v2';
+const STATIC = 'compass-static-v3';
 const ASSETS = [
-  './', './index.html', './css/styles.css',
-  './js/i18n.js', './js/themes.js',
-  './js/ui.js', './js/import.js', './js/sync.js', './js/script.js',
+  './', './index.html', './css/styles.css', './css/bg-picker.css',
+  './js/i18n.js', './js/themes.js', './js/ui.js', './js/import.js', 
+  './js/sync.js', './js/script.js', './js/bg-picker.js', './js/settings-ui.js', 
+  './js/favicon.js', './js/cache.js', './js/boot.js', 
   './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-512-maskable.png',
   './apple-touch-icon.png', './og-image.png'
@@ -26,8 +27,6 @@ self.addEventListener('message', e => {
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-
-  // Only handle same-origin
   if (url.origin !== location.origin) return;
 
   // navigations: network-first
@@ -42,10 +41,10 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Only cache files explicitly listed in ASSETS
-  const requestPath = url.pathname.split('/').pop(); // 'script.js', 'styles.css', etc.
-  const isKnownAsset = ASSETS.some(a => a.endsWith(requestPath));
-  if (!isKnownAsset) return; // ← unknown → bypass
+  // 精确匹配 ASSETS（修复：不再用 endsWith 模糊匹配）
+  const reqPath = '.' + url.pathname; // './js/script.js'
+  const isKnownAsset = ASSETS.includes(reqPath) || ASSETS.includes(url.pathname);
+  if (!isKnownAsset) return; // 未知资源直接走网络
 
   // static assets: cache-first
   e.respondWith(

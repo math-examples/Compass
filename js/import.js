@@ -2,22 +2,42 @@ function parseBookmarkHtml(html) {
   const parser = new DOMParser();
   const doc = parser.parseFromString(html, 'text/html');
   const result = [];
+
+  // Build a map: each DL → its parent group name
   const dlToGroup = new Map();
   doc.querySelectorAll('dl').forEach(dl => {
-    let label = 'Imported';
-    let prev = dl.previousElementSibling;
-    if (prev) {
-      const h3 = prev.querySelector?.('h3') || (prev.tagName === 'H3' ? prev : null);
-      if (h3) label = h3.textContent.trim();
+    // Walk up the DOM to find the nearest H3 ancestor/sibling
+    let group = 'Imported';
+    let el = dl;
+    while (el.parentElement) {
+      el = el.parentElement;
+      // Check if this parent contains an H3
+      const h3 = el.querySelector?.('h3');
+      if (h3) { group = h3.textContent.trim(); break; }
+      // Also check previous sibling H3
+      let prev = el.previousElementSibling;
+      while (prev) {
+        if (prev.tagName === 'H3') { group = prev.textContent.trim(); break; }
+        prev = prev.previousElementSibling;
+      }
+      if (group !== 'Imported') break;
     }
-    dlToGroup.set(dl, label);
+    dlToGroup.set(dl, group);
   });
+
   doc.querySelectorAll('a[href]').forEach(a => {
     const url = a.getAttribute('href');
     if (!url || url.startsWith('chrome://') || url.startsWith('about:') || url.startsWith('javascript:') || url.startsWith('#') || url.startsWith('data:')) return;
     let group = 'Imported';
-    const dl = a.closest('dl');
-    if (dl && dlToGroup.has(dl)) group = dlToGroup.get(dl);
+    // Walk up parentElement chain to find the DL this link belongs to
+    let el = a.parentElement;
+    while (el) {
+      if (el.tagName === 'DL' && dlToGroup.has(el)) {
+        group = dlToGroup.get(el);
+        break;
+      }
+      el = el.parentElement;
+    }
     result.push({ url, title: a.textContent.trim() || '', group });
   });
   return result;
@@ -64,6 +84,11 @@ async function importFromUrl() {
   let finalUrl = url;
   if (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('//')) {
     finalUrl = BASE_URL + url.replace(/^\//, '') + '.json';
+  }
+  // Validate URL before fetching
+  try { new URL(finalUrl); } catch {
+    toast(L('invalid'), 'err');
+    return;
   }
   toast(L('fetching'));
   try {

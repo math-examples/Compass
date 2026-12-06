@@ -28,6 +28,11 @@ navImportUrl: 'URL',
 importUrlPlaceholder: 'Paste URL...',
 importUrlHint: 'Use jsDelivr/GitHub URL, or ensure CORS is enabled',
 importBtn: 'Import',
+cacheConfirm: 'This will enable local cache and save this link. Continue?',
+cacheConfirmMsg: 'This link will be saved to your browser cache.',
+desktopRefresh: 'Refresh data',
+desktopRefreshHint: 'Tip: Click the ↻ button to refresh data',
+
 // --- Sync Preview ---
 syncPreviewTitle: '📡 Sync Preview',
 // --- Pull-to-refresh ---
@@ -99,6 +104,10 @@ navImportUrl: '网址',
 importUrlPlaceholder: '粘贴链接...',
 importUrlHint: '使用 jsDelivr/GitHub 链接，或确保服务器已开启 CORS',
 importBtn: '导入',
+cacheConfirm: '这将启用本地缓存并保存此链接，是否继续？',
+cacheConfirmMsg: '此链接将被保存到浏览器缓存中。',
+desktopRefresh: '刷新数据',
+desktopRefreshHint: '提示：点击 ↻ 按钮刷新数据',
 // --- Sync Preview ---
 syncPreviewTitle: '📡 同步预览',
 // --- Pull-to-refresh ---
